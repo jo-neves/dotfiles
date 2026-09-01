@@ -14,7 +14,6 @@ function SyntaxSetup()
                     highlight = {
                         enable = true,
                     },
-                    ensure_installed = "all",
                 })
 
                 vim.opt.foldmethod = "expr"
@@ -28,8 +27,25 @@ function SyntaxSetup()
         {
             -- https://github.com/HiPhish/rainbow-delimiters.nvim
             'HiPhish/rainbow-delimiters.nvim',
+            dependencies = { 'nvim-treesitter/nvim-treesitter' },
             lazy = true,
-            event = "BufEnter",
+            -- BufEnter races nvim-treesitter's own parser attachment for the
+            -- current buffer (attempt to index local 'parser' (a nil value)).
+            -- VeryLazy defers until after startup settles, by which point the
+            -- initial buffer's parser is already attached.
+            event = "VeryLazy",
+            init = function()
+                -- Only attach to real file buffers. Scratch/floating buffers
+                -- (nvim-cmp docs/signature popups, nvim-tree, telescope, ...)
+                -- get a FileType event too but never get a treesitter parser
+                -- attached, causing "attempt to index local 'parser' (a nil
+                -- value)" if rainbow-delimiters tries to attach to them.
+                vim.g.rainbow_delimiters = {
+                    condition = function(bufnr)
+                        return vim.bo[bufnr].buftype == ''
+                    end,
+                }
+            end,
         },
 
     }

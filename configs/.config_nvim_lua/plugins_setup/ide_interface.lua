@@ -49,16 +49,6 @@ function IdeInterfaceSetup()
             end,
         },
 
-        -- {
-        --   -- https://github.com/petertriho/nvim-scrollbar
-        --   "petertriho/nvim-scrollbar",
-        --   requires = { 'kevinhwang91/nvim-hlslens', opt = true },
-        --   config = function()
-        --     require("scrollbar").setup()
-        --     require("scrollbar.handlers.search").setup()
-        --   end
-        -- }
-
         {
             -- https://github.com/dstein64/nvim-scrollview
             'dstein64/nvim-scrollview',

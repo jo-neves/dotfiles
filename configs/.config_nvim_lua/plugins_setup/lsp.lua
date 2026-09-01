@@ -67,13 +67,18 @@ function LspSetup()
         },
 
         {
-            -- https://github.com/jose-elias-alvarez/null-ls.nvim
-            "jose-elias-alvarez/null-ls.nvim",
+            -- https://github.com/nvimtools/none-ls.nvim
+            "nvimtools/none-ls.nvim",
             dependencies = { "nvim-lua/plenary.nvim" },
             lazy = true,
             event = 'BufEnter',
             config = function()
-                require("null-ls").setup()
+                local null_ls = require("null-ls")
+                null_ls.setup({
+                    sources = {
+                        null_ls.builtins.formatting.stylua,
+                    },
+                })
             end,
         },
 
@@ -105,6 +110,7 @@ function LspSetup()
             lazy = true,
             event = "BufEnter",
             config = function()
+                -- TODO: Setup https://github.com/SmiteshP/nvim-navbuddy
                 require("mason-lspconfig").setup()
 
                 local cmp_lsp = require("cmp_nvim_lsp")
@@ -114,24 +120,19 @@ function LspSetup()
                     vim.lsp.protocol.make_client_capabilities(),
                     cmp_lsp.default_capabilities())
 
-                -- TODO: Setup https://github.com/SmiteshP/nvim-navbuddy
-                local navic = require("nvim-navic")
+                -- Applies to every server enabled below (mason-lspconfig's
+                -- `automatic_enable` calls `vim.lsp.enable()` for each installed one).
+                vim.lsp.config('*', { capabilities = capabilities })
 
-                require("mason-lspconfig").setup_handlers {
-                    function(server_name)
-                        require("lspconfig")[server_name].setup {
-                            capabilities = capabilities,
-                            on_attach = function(client, bufnr)
-                                if client.server_capabilities.documentSymbolProvider then
-                                    navic.attach(client, bufnr)
-                                end
-                            end
-                        }
-                    end
-                }
+                vim.api.nvim_create_autocmd("LspAttach", {
+                    group = vim.api.nvim_create_augroup("LspAttach", { clear = true }),
+                    callback = function(args)
+                        OnLspAttach(vim.lsp.get_client_by_id(args.data.client_id), args.buf)
+                    end,
+                })
 
                 vim.diagnostic.config({
-                    -- update_in_insert = true,
+                    update_in_insert = true,
                     float = {
                         focusable = false,
                         style = "minimal",
@@ -142,12 +143,7 @@ function LspSetup()
                     },
                 })
 
-                -- Mappings.
-                -- See `:help vim.diagnostic.*` for documentation on any of the below functions
-                --[[ vim.keymap.set('n', '<leader>le', vim.diagnostic.open_float, DefaultKeymapOpts())
-                -- vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, DefaultKeymapOpts()) ]]
-                -- vim.keymap.set('n', ']d', vim.diagnostic.goto_next, DefaultKeymapOpts())
-                -- vim.keymap.set('n', '<leader>lq', vim.diagnostic.setloclist, DefaultKeymapOpts())
+                SetupDiagnosticKeymaps()
             end,
         },
 

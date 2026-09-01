@@ -33,7 +33,7 @@ end
 
 function SetupTelescopeKeymaps(telescope, telescope_builtin)
     Keymap('n', '<leader>eff', telescope_builtin.find_files, DefaultKeymapOpts('Find file'))
-    Keymap('n', 'leader>efg', telescope_builtin.git_files, DefaultKeymapOpts('Find git files'))
+    Keymap('n', '<leader>efg', telescope_builtin.git_files, DefaultKeymapOpts('Find git files'))
     Keymap('n', '<leader>efl', telescope_builtin.live_grep, DefaultKeymapOpts('Live Grep search'))
     Keymap('n', '<C-f>', telescope_builtin.live_grep, DefaultKeymapOpts('Live search'))
     Keymap('n', '<leader>efa', telescope_builtin.buffers, DefaultKeymapOpts('Find opened file'))

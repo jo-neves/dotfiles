@@ -4,9 +4,86 @@ function DebuggerSetup()
             -- https://github.com/mfussenegger/nvim-dap
             'mfussenegger/nvim-dap',
             lazy = true,
-            ft = { 'cs', 'rust', 'js' },
+            ft = { 'cs', 'rust', 'js', 'python' },
             config = function()
                 local dap = require("dap")
+
+                -- C# (https://github.com/Samsung/netcoredbg)
+                dap.adapters.coreclr = {
+                    type = 'executable',
+                    command = 'netcoredbg',
+                    args = { '--interpreter=vscode' },
+                }
+                dap.configurations.cs = {
+                    {
+                        type = "coreclr",
+                        name = "Launch",
+                        request = "launch",
+                        program = function()
+                            return vim.fn.input('Path to dll: ', vim.fn.getcwd() .. '/bin/Debug/', 'file')
+                        end,
+                    },
+                }
+
+                -- Rust (https://github.com/vadimcn/codelldb)
+                dap.adapters.codelldb = {
+                    type = 'server',
+                    port = "${port}",
+                    executable = {
+                        command = vim.fn.exepath('codelldb'),
+                        args = { "--port", "${port}" },
+                    },
+                }
+                dap.configurations.rust = {
+                    {
+                        type = "codelldb",
+                        name = "Launch",
+                        request = "launch",
+                        program = function()
+                            return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/target/debug/', 'file')
+                        end,
+                        cwd = '${workspaceFolder}',
+                        stopOnEntry = false,
+                    },
+                }
+
+                -- JS/TS (https://github.com/microsoft/vscode-js-debug, installed by mason as js-debug-adapter)
+                dap.adapters["pwa-node"] = {
+                    type = 'server',
+                    host = 'localhost',
+                    port = "${port}",
+                    executable = {
+                        command = 'node',
+                        args = { vim.fn.exepath('js-debug-adapter'), "${port}" },
+                    },
+                }
+                for _, language in ipairs({ 'javascript', 'typescript' }) do
+                    dap.configurations[language] = {
+                        {
+                            type = "pwa-node",
+                            request = "launch",
+                            name = "Launch file",
+                            program = "${file}",
+                            cwd = "${workspaceFolder}",
+                        },
+                    }
+                end
+
+                -- Python (https://github.com/microsoft/debugpy, installed by mason into its own venv)
+                dap.adapters.python = {
+                    type = 'executable',
+                    command = vim.fn.stdpath('data') .. '/mason/packages/debugpy/venv/bin/python',
+                    args = { '-m', 'debugpy.adapter' },
+                }
+                dap.configurations.python = {
+                    {
+                        type = "python",
+                        request = "launch",
+                        name = "Launch file",
+                        program = "${file}",
+                        pythonPath = function() return vim.fn.exepath('python3') end,
+                    },
+                }
 
                 RegisterWhichKeyGroup('d', 'Debugger')
 
@@ -62,7 +139,10 @@ function DebuggerSetup()
             "jay-babu/mason-nvim-dap.nvim",
             lazy = true,
             config = function()
-                require("mason-nvim-dap").setup()
+                require("mason-nvim-dap").setup({
+                    ensure_installed = { "netcoredbg", "codelldb", "js-debug-adapter", "debugpy" },
+                    automatic_installation = true,
+                })
             end
         },
 

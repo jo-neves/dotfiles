@@ -11,10 +11,15 @@ require('keymap_menu_setup.useless_keymaps')
 RunNVimCmd("let mapleader = ' '")
 RunNVimCmd("let maplocalleader = ' '")
 
-SetupGlobalFileKaymaps();
-SetupGlobalGoKeymaps();
-SetupGlobalEditKeymaps();
-SetupGlobalCodeEditKeymaps()
-SetupGlobalToolsKeymaps();
-SetupGlobalNvimKeymaps();
-SetupGlobalUselessKeymaps();
+-- These use RegisterWhichKeyGroup, which requires("which-key") -- that only
+-- resolves once lazy.nvim has registered plugin modules, so this must be
+-- called after plugins_setup (which bootstraps lazy.nvim) has run, not here.
+function SetupGlobalKeymaps()
+    SetupGlobalFileKaymaps();
+    SetupGlobalGoKeymaps();
+    SetupGlobalEditKeymaps();
+    SetupGlobalCodeEditKeymaps()
+    SetupGlobalToolsKeymaps();
+    SetupGlobalNvimKeymaps();
+    SetupGlobalUselessKeymaps();
+end

@@ -31,7 +31,7 @@ function SearchSetup()
                 bookmarks.setup(
                     {
                         -- sign_priority = 8,  --set bookmark sign priority to cover other sign
-                        save_file = vim.fn.expand "$HOME/.local/state/.bookmarks", -- bookmarks save file path
+                        save_file = vim.fn.stdpath "state" .. "/bookmarks", -- bookmarks save file path
                         keywords = {
                             ["@t"] = "✅ ", -- mark annotation startswith @t ,signs this icon as `Todo`
                             ["@w"] = "⚠️ ", -- mark annotation startswith @w ,signs this icon as `Warn`

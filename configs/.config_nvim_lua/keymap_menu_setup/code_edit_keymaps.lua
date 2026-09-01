@@ -16,14 +16,16 @@ function SetupLspKeymaps()
     Keymap('n', '<leader>lr', vim.lsp.buf.references, DefaultKeymapOpts('Symbol References'))
     Keymap('n', '<leader>lR', vim.lsp.buf.rename, DefaultKeymapOpts('Rename Symbol'))
     Keymap('n', '<leader>lf', vim.lsp.buf.format, DefaultKeymapOpts('Format'))
+    Keymap('n', '<leader>la', vim.lsp.buf.code_action, DefaultKeymapOpts('Code Action'))
+    Keymap('n', '<S-k>', vim.lsp.buf.signature_help, DefaultKeymapOpts('Signature Help'))
+end
 
-    -- Keymap('n', '<leader>lf', vim.lsp.buf.formatting, DefaultKeymapOpts('Format'))
-    -- vim.keymap.set('n', '<leader>lD', vim.lsp.buf.type_definition, bufopts)
-    -- vim.keymap.set('n', '<leader>la', vim.lsp.buf.code_action, bufopts)
-
-    -- vim.keymap.set('n', '<S-k>', vim.lsp.buf.signature_help, bufopts)
-    --vim.keymap.set('n', '<leader>wa', vim.lsp.buf.add_workspace_folder, bufopts)
-    --vim.keymap.set('n', '<leader>wr', vim.lsp.buf.remove_workspace_folder, bufopts)
+function SetupDiagnosticKeymaps()
+    -- See `:help vim.diagnostic.*` for documentation on any of the below functions
+    Keymap('n', '<leader>le', vim.diagnostic.open_float, DefaultKeymapOpts('Open Diagnostic'))
+    Keymap('n', '[d', function() vim.diagnostic.jump({ count = -1 }) end, DefaultKeymapOpts('Prev Diagnostic'))
+    Keymap('n', ']d', function() vim.diagnostic.jump({ count = 1 }) end, DefaultKeymapOpts('Next Diagnostic'))
+    Keymap('n', '<leader>lq', vim.diagnostic.setloclist, DefaultKeymapOpts('Diagnostics to Loclist'))
 end
 
 function SetupCodeActionKeymaps()

@@ -55,7 +55,4 @@ local plugins_spec = ExtendTable(
         end,
     } }
 
--- for _,line in ipairs(plugins_spec) do print(table.concat(line)) end
--- for _,line in ipairs(plugins_spec) do print(line) end
-
 require('lazy').setup({ spec = plugins_spec })
