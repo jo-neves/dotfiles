@@ -23,10 +23,10 @@ function SetupMasonKeymaps()
 end
 
 function SetupToggletermKeymaps(lazygit_term)
-    Keymap('n', '<leader>tth', ':ToggleTerm size=10 dir=~ direction=horizontal<CR>',
+    Keymap('n', '<leader>tth', ':ToggleTerm size=10 direction=horizontal<CR>',
         DefaultKeymapOpts('Toggle Horizontal'))
-    Keymap('n', '<leader>ttf', ':ToggleTerm dir=~ direction=float<CR>', DefaultKeymapOpts('Toggle Floating'))
-    Keymap('n', '<leader>ttv', ':ToggleTerm size=40 dir=~ direction=vertical<CR>',
+    Keymap('n', '<leader>ttf', ':ToggleTerm direction=float<CR>', DefaultKeymapOpts('Toggle Floating'))
+    Keymap('n', '<leader>ttv', ':ToggleTerm size=40 direction=vertical<CR>',
         DefaultKeymapOpts('Toggle Vertical'))
     Keymap('n', '<leader>ttg', function() lazygit_term:toggle() end, DefaultKeymapOpts('Toggle Lazygit'))
 end
