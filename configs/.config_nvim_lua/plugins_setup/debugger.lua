@@ -4,7 +4,7 @@ function DebuggerSetup()
             -- https://github.com/mfussenegger/nvim-dap
             'mfussenegger/nvim-dap',
             lazy = true,
-            ft = { 'cs', 'rust', 'js', 'python' },
+            ft = { 'cs', 'rust', 'javascript', 'typescript', 'python' },
             config = function()
                 local dap = require("dap")
 
