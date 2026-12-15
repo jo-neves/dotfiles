@@ -26,9 +26,8 @@ function SetupGlobalEditKeymaps()
     --
 
     RegisterWhichKeyGroup('ef', 'Find')
-    RegisterWhichKeyGroup('eb', 'Bookmarks')
 
-    RegisterWhichKeyGroup('c', 'Comment')
+    RegisterWhichKeyGroup('eC', 'Comment')
 end
 
 function SetupTelescopeKeymaps(telescope, telescope_builtin)
@@ -43,25 +42,4 @@ function SetupTelescopeKeymaps(telescope, telescope_builtin)
         DefaultKeymapOpts('In Projects'))
 
     Keymap('n', '<leader>eU', "<cmd>Telescope undo<cr>", DefaultKeymapOpts('Undo Tree'))
-end
-
-function SetupTelescopeBookmarkKeymaps(telescope)
-    Keymap('n', '<leader>ebs', telescope.extensions.bookmarks.list,
-        DefaultKeymapOpts('Search'))
-end
-
-function SetupBookmarkKeymaps(bookmarks)
-    Keymap('n', '<leader>ebb', bookmarks.bookmark_toggle,
-        DefaultKeymapOpts('Add or remove bookmark at current line'))
-    Keymap('n', '<leader>ebi', bookmarks.bookmark_ann,
-        DefaultKeymapOpts('Add or edit mark annotation at current line'))
-    Keymap('n', '<leader>ebc', bookmarks.bookmark_clean,
-        DefaultKeymapOpts('Clean all marks in local buffer'))
-    Keymap('n', '<leader>ebn', bookmarks.bookmark_next,
-        DefaultKeymapOpts('Jump to next mark in local buffer'))
-    Keymap('n', '<leader>ebp', bookmarks.bookmark_prev,
-        DefaultKeymapOpts('Jump to previous mark in local buffer'))
-    Keymap('n', '<leader>ebl', bookmarks.bookmark_list,
-        DefaultKeymapOpts('Show marked file list in quickfix window'))
-    Keymap('n', '<leader>ebx', bookmarks.bookmark_clear_all, DefaultKeymapOpts('Removes all bookmarks'))
 end

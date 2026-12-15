@@ -7,12 +7,12 @@ function CodeEditSetup()
             config = function()
                 require('Comment').setup {
                     toggler = {
-                        line = '<leader>cc',
-                        block = '<leader>cb',
+                        line = '<leader>eCc',
+                        block = '<leader>eCb',
                     },
                     opleader = {
-                        line = '<leader>cc',
-                        block = '<leader>cb',
+                        line = '<leader>eCc',
+                        block = '<leader>eCb',
                     }
                 }
             end,
