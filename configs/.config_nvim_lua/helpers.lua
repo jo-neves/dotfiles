@@ -33,7 +33,6 @@ function RegisterWhichKeyKeyMap(mode, key_map, command, description)
         command,
         desc = description,
         mode = mode,
-        cond = func_condition
     })
 end
 
