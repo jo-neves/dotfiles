@@ -106,7 +106,7 @@ function DebuggerSetup()
         {
             -- https://github.com/rcarriga/nvim-dap-ui
             'rcarriga/nvim-dap-ui',
-            dependencies = { 'mfussenegger/nvim-dap', 'nvim-neotest/nvim-nio', 'folke/neodev.nvim' },
+            dependencies = { 'mfussenegger/nvim-dap', 'nvim-neotest/nvim-nio', 'folke/lazydev.nvim' },
             lazy = true,
             config = function()
                 local dap, dapui = require("dap"), require("dapui")
@@ -125,8 +125,8 @@ function DebuggerSetup()
                     dapui.close()
                 end
 
-                require("neodev").setup({
-                    library = { plugins = { "nvim-dap-ui" }, types = true },
+                require("lazydev").setup({
+                    library = { { path = "nvim-dap-ui", words = { "dapui" } } },
                 })
 
                 Keymap('n', '<leader>dO', function() dapui.open() end, DefaultKeymapOpts('Open'))
