@@ -1,8 +1,11 @@
 function OnLspAttach(client, bufnr)
-  -- format on save
+  -- format on save (one augroup per buffer so attaching a client to one
+  -- buffer never clears the format autocmd of another)
   if client.server_capabilities.documentFormattingProvider then
+    local group = vim.api.nvim_create_augroup("Format" .. bufnr, { clear = true })
+
     vim.api.nvim_create_autocmd("BufWritePre", {
-      group = vim.api.nvim_create_augroup("Format", { clear = true }),
+      group = group,
       buffer = bufnr,
       callback = function() vim.lsp.buf.format({ bufnr = bufnr, async = false }) end
     })
