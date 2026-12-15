@@ -3,6 +3,8 @@ function SyntaxSetup()
         {
             -- https://github.com/nvim-treesitter/nvim-treesitter
             'nvim-treesitter/nvim-treesitter',
+            -- `main` dropped the `nvim-treesitter.configs` module used below.
+            branch = 'master',
             lazy = true,
             event = "BufEnter",
             build = function()
