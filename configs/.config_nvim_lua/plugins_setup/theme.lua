@@ -13,7 +13,7 @@ function SetTheme(name)
         return {{
             'cocopon/iceberg.vim',
             config = function()
-                RunNVimCmd('colorscheme neon')
+                RunNVimCmd('colorscheme iceberg')
             end
         }}
     end
