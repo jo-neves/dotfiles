@@ -53,9 +53,9 @@ function SearchSetup()
             event = 'VimEnter',
             config = function()
                 require("project_nvim").setup {
-                    -- Manual mode doesn't automatically change your root directory, so you have
-                    -- the option to manually do so using `:ProjectRoot` command.
-                    manual_mode = false,
+                    -- Manual mode: never silently change cwd (keeps agent and shell cwd stable);
+                    -- use `:ProjectRoot` to do it on demand.
+                    manual_mode = true,
 
                     -- All the patterns used to detect root dir, when **"pattern"** is in
                     -- detection_methods

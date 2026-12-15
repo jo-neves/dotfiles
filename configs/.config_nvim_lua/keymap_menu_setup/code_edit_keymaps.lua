@@ -15,7 +15,7 @@ function SetupLspKeymaps()
     Keymap('n', '<leader>li', vim.lsp.buf.implementation, DefaultKeymapOpts('Goto Symbol Implementation'))
     Keymap('n', '<leader>lr', vim.lsp.buf.references, DefaultKeymapOpts('Symbol References'))
     Keymap('n', '<leader>lR', vim.lsp.buf.rename, DefaultKeymapOpts('Rename Symbol'))
-    Keymap('n', '<leader>lf', vim.lsp.buf.format, DefaultKeymapOpts('Format'))
+    Keymap('n', '<leader>lf', function() require('conform').format({ lsp_format = 'fallback' }) end, DefaultKeymapOpts('Format'))
     Keymap('n', '<leader>la', vim.lsp.buf.code_action, DefaultKeymapOpts('Code Action'))
     Keymap('n', '<S-k>', vim.lsp.buf.signature_help, DefaultKeymapOpts('Signature Help'))
 end

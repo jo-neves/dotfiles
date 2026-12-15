@@ -9,6 +9,7 @@ require('plugins_setup.snippets')
 require('plugins_setup.search')
 require('plugins_setup.debugger')
 require('plugins_setup.tests')
+require('plugins_setup.agent')
 
 -- Auto-install Lazy if needed.
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -46,6 +47,7 @@ local plugins_spec = ExtendTable(
     + SearchSetup()
     + DebuggerSetup()
     + TestsSetup()
+    + AgentSetup()
     + { {
         'eandrju/cellular-automaton.nvim',
         lazy = true,

@@ -1,4 +1,5 @@
 require('helpers')
+require('options')
 
 -- Must come first: plugin `config` functions (loaded by plugins_setup, some
 -- of which run synchronously at startup for `ft`/`event`-matching buffers)

@@ -1,0 +1,48 @@
+function SetupGlobalAgentKeymaps()
+    RegisterWhichKeyGroup('ta', 'Agent (Claude Code)')
+
+    Keymap('n', '<leader>tac', '<cmd>ClaudeCode<CR>', DefaultKeymapOpts('Toggle Claude Code'))
+    Keymap('n', '<leader>taf', '<cmd>ClaudeCodeFocus<CR>', DefaultKeymapOpts('Focus Claude Code'))
+    Keymap('n', '<leader>tar', '<cmd>ClaudeCode --resume<CR>', DefaultKeymapOpts('Resume a conversation'))
+    Keymap('n', '<leader>taC', '<cmd>ClaudeCode --continue<CR>', DefaultKeymapOpts('Continue last conversation'))
+    Keymap('n', '<leader>tam', '<cmd>ClaudeCodeSelectModel<CR>', DefaultKeymapOpts('Select model'))
+    Keymap('n', '<leader>tab', '<cmd>ClaudeCodeAdd %<CR>', DefaultKeymapOpts('Add current buffer'))
+    Keymap('v', '<leader>tas', '<cmd>ClaudeCodeSend<CR>', DefaultKeymapOpts('Send selection'))
+    Keymap('n', '<leader>tay', '<cmd>ClaudeCodeDiffAccept<CR>', DefaultKeymapOpts('Accept diff'))
+    Keymap('n', '<leader>tan', '<cmd>ClaudeCodeDiffDeny<CR>', DefaultKeymapOpts('Deny diff'))
+
+    -- Terminal ergonomics: <C-\><C-n> leaves Terminal-Job mode (Esc is left
+    -- alone because Claude Code uses it), Alt+hjkl moves between windows.
+    vim.api.nvim_create_autocmd('TermOpen', {
+        group = vim.api.nvim_create_augroup('AgentTerminalKeymaps', { clear = true }),
+        callback = function(args)
+            local o = { buffer = args.buf, silent = true, noremap = true }
+            Keymap('t', '<A-h>', '<C-\\><C-n><C-w>h', o)
+            Keymap('t', '<A-j>', '<C-\\><C-n><C-w>j', o)
+            Keymap('t', '<A-k>', '<C-\\><C-n><C-w>k', o)
+            Keymap('t', '<A-l>', '<C-\\><C-n><C-w>l', o)
+        end,
+    })
+end
+
+function SetupGlobalVcsKeymaps()
+    RegisterWhichKeyGroup('tv', 'VCS / Review')
+
+    Keymap('n', '<leader>tvd', '<cmd>DiffviewOpen<CR>', DefaultKeymapOpts('Diff working tree'))
+    Keymap('n', '<leader>tvm', '<cmd>DiffviewOpen origin/HEAD...HEAD<CR>', DefaultKeymapOpts('Diff branch vs origin'))
+    Keymap('n', '<leader>tvh', '<cmd>DiffviewFileHistory %<CR>', DefaultKeymapOpts('File history'))
+    Keymap('n', '<leader>tvH', '<cmd>DiffviewFileHistory<CR>', DefaultKeymapOpts('Repo history'))
+    Keymap('n', '<leader>tvc', '<cmd>DiffviewClose<CR>', DefaultKeymapOpts('Close diff view'))
+
+    Keymap('n', '<leader>tvp', '<cmd>Gitsigns preview_hunk<CR>', DefaultKeymapOpts('Preview hunk'))
+    Keymap('n', '<leader>tvs', '<cmd>Gitsigns stage_hunk<CR>', DefaultKeymapOpts('Stage / unstage hunk'))
+    Keymap('n', '<leader>tvr', '<cmd>Gitsigns reset_hunk<CR>', DefaultKeymapOpts('Reset hunk'))
+    Keymap('n', '<leader>tvb', '<cmd>Gitsigns blame_line<CR>', DefaultKeymapOpts('Blame line'))
+    Keymap('n', ']h', '<cmd>Gitsigns next_hunk<CR>', DefaultKeymapOpts('Next hunk'))
+    Keymap('n', '[h', '<cmd>Gitsigns prev_hunk<CR>', DefaultKeymapOpts('Prev hunk'))
+end
+
+function SetupGlobalSessionKeymaps()
+    Keymap('n', '<leader>nl', function() require('persistence').load() end, DefaultKeymapOpts('Restore session (cwd)'))
+    Keymap('n', '<leader>nL', function() require('persistence').select() end, DefaultKeymapOpts('Select a session'))
+end

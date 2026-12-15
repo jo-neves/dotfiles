@@ -7,6 +7,7 @@ require('keymap_menu_setup.tools_keymaps')
 require('keymap_menu_setup.neovim_keymaps')
 require('keymap_menu_setup.go_keymaps')
 require('keymap_menu_setup.useless_keymaps')
+require('keymap_menu_setup.agent_keymaps')
 
 RunNVimCmd("let mapleader = ' '")
 RunNVimCmd("let maplocalleader = ' '")
@@ -22,4 +23,7 @@ function SetupGlobalKeymaps()
     SetupGlobalToolsKeymaps();
     SetupGlobalNvimKeymaps();
     SetupGlobalUselessKeymaps();
+    SetupGlobalAgentKeymaps();
+    SetupGlobalVcsKeymaps();
+    SetupGlobalSessionKeymaps();
 end
