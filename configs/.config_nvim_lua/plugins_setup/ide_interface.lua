@@ -53,7 +53,7 @@ function IdeInterfaceSetup()
             -- https://github.com/dstein64/nvim-scrollview
             'dstein64/nvim-scrollview',
             lazy = true,
-            event = 'BufEnter',
+            event = { "BufReadPost", "BufNewFile" },
             config = function()
                 require('scrollview').setup()
             end,
@@ -86,7 +86,7 @@ function IdeInterfaceSetup()
         {
             'lewis6991/gitsigns.nvim',
             lazy = true,
-            event = "BufEnter",
+            event = { "BufReadPost", "BufNewFile" },
             config = function()
                 require('gitsigns').setup()
             end,

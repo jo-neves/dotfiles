@@ -8,44 +8,30 @@ function LspSetup()
             "hrsh7th/cmp-nvim-lsp",
             lazy = true,
             event = 'BufEnter',
-            config = function()
-            end,
         },
 
         {
-            -- https://github.com/
             "hrsh7th/cmp-buffer",
             lazy = true,
             event = 'BufEnter',
-            config = function()
-            end,
         },
 
         {
-            -- https://github.com/
             "hrsh7th/cmp-path",
             lazy = true,
             event = 'BufEnter',
-            config = function()
-            end,
         },
 
         {
-            -- https://github.com/
             "hrsh7th/cmp-cmdline",
             lazy = true,
             event = 'BufEnter',
-            config = function()
-            end,
         },
 
         {
-            -- https://github.com/
             "saadparwaiz1/cmp_luasnip",
             lazy = true,
             event = 'BufEnter',
-            config = function()
-            end,
         },
 
         {
@@ -64,22 +50,6 @@ function LspSetup()
             lazy = true,
             event = 'BufEnter',
             dependencies = "neovim/nvim-lspconfig"
-        },
-
-        {
-            -- https://github.com/nvimtools/none-ls.nvim
-            "nvimtools/none-ls.nvim",
-            dependencies = { "nvim-lua/plenary.nvim" },
-            lazy = true,
-            event = 'BufEnter',
-            config = function()
-                local null_ls = require("null-ls")
-                null_ls.setup({
-                    sources = {
-                        null_ls.builtins.formatting.stylua,
-                    },
-                })
-            end,
         },
 
         {
@@ -106,7 +76,6 @@ function LspSetup()
 
         {
             "williamboman/mason-lspconfig.nvim",
-            after = 'nvim-lspconfig',
             lazy = true,
             event = "BufEnter",
             config = function()
@@ -129,7 +98,6 @@ function LspSetup()
                     callback = function(args)
                         OnLspAttach(vim.lsp.get_client_by_id(args.data.client_id), args.buf)
                     end,
-                            { name = 'path' },
                 })
 
                 vim.diagnostic.config({
@@ -161,6 +129,7 @@ function LspSetup()
                     sources = cmp.config.sources({
                             { name = 'nvim_lsp' },
                             { name = 'luasnip' },
+                            { name = 'path' },
                         },
                         {
                             { name = 'buffer' },
@@ -186,16 +155,13 @@ function LspSetup()
             -- https://github.com/RRethy/vim-illuminate
             'RRethy/vim-illuminate',
             lazy = true,
-            event = "BufEnter",
-            config = function()
-            end,
+            event = { "BufReadPost", "BufNewFile" },
         },
 
 
         {
             -- https://github.com/kosayoda/nvim-lightbulb
             'kosayoda/nvim-lightbulb',
-            dependencies = 'antoinemadec/FixCursorHold.nvim',
             lazy = true,
             event = "BufReadPre",
             config = function()

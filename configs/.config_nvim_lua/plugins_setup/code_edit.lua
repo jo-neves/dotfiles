@@ -3,7 +3,7 @@ function CodeEditSetup()
         {
             'numToStr/Comment.nvim',
             lazy = true,
-            event = "BufEnter",
+            event = { "BufReadPost", "BufNewFile" },
             config = function()
                 require('Comment').setup {
                     toggler = {
@@ -31,7 +31,7 @@ function CodeEditSetup()
             -- https://github.com/lukas-reineke/indent-blankline.nvim
             'lukas-reineke/indent-blankline.nvim',
             lazy = true,
-            event = "BufEnter",
+            event = { "BufReadPost", "BufNewFile" },
             config = function()
                 require('ibl').setup()
             end,
