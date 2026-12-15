@@ -129,6 +129,7 @@ function LspSetup()
                     callback = function(args)
                         OnLspAttach(vim.lsp.get_client_by_id(args.data.client_id), args.buf)
                     end,
+                            { name = 'path' },
                 })
 
                 vim.diagnostic.config({
@@ -170,9 +171,9 @@ function LspSetup()
                         end,
                     },
                     mapping = cmp.mapping.preset.insert({
-                        ['C-j'] = cmp.mapping.select_next_item(cmp_select),
+                        ['<C-j>'] = cmp.mapping.select_next_item(cmp_select),
                         ['<tab>'] = cmp.mapping.select_next_item(cmp_select),
-                        ['C-k'] = cmp.mapping.select_prev_item(cmp_select),
+                        ['<C-k>'] = cmp.mapping.select_prev_item(cmp_select),
                         ['<S-tab>'] = cmp.mapping.select_prev_item(cmp_select),
                         ['<CR>'] = cmp.mapping.confirm({ select = true }),
                         ["<C-space>"] = cmp.mapping.complete(),
