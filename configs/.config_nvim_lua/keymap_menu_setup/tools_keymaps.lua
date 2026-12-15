@@ -39,5 +39,5 @@ function SetupDotnetKeymaps()
     Keymap('n', '<leader>lnp', ':DotnetUI project package add<cr>', DefaultKeymapOpts('Add a Nuget package'))
     Keymap('n', '<leader>lnr', ':DotnetUI project package remove<cr>', DefaultKeymapOpts('Remove a Nuget package'))
     Keymap('n', '<leader>lnP', ':DotnetUI project reference add<cr>', DefaultKeymapOpts('Add project reference'))
-    Keymap('n', '<leader>lnR', ':DotnetUI project package remove<cr>', DefaultKeymapOpts('Remove a project reference'))
+    Keymap('n', '<leader>lnR', ':DotnetUI project reference remove<cr>', DefaultKeymapOpts('Remove a project reference'))
 end
