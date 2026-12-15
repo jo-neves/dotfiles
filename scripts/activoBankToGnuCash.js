@@ -10,8 +10,8 @@ import {
   strStartsWithAnyOf,
   isStrNullOrEmpty,
   toTitleCaseSentence,
-} from "neves.js/dist/string.js";
-import { parsePdfIntoTextArray } from "neves.js/dist/pdf2jsonUtils.js";
+} from "@jo-neves/neves.js/dist/string.js";
+import { parsePdfIntoTextArray } from "@jo-neves/neves.js/dist/pdf2jsonUtils.js";
 
 import PDFParser from "pdf2json";
 
