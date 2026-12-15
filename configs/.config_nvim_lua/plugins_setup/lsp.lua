@@ -191,15 +191,6 @@ function LspSetup()
             end,
         },
 
-        {
-            -- https://github.com/weilbith/nvim-code-action-menu
-            'weilbith/nvim-code-action-menu',
-            lazy = true,
-            event = "InsertEnter",
-            config = function()
-                SetupCodeActionKeymaps();
-            end,
-        },
 
         {
             -- https://github.com/kosayoda/nvim-lightbulb

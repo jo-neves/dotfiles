@@ -28,10 +28,6 @@ function SetupDiagnosticKeymaps()
     Keymap('n', '<leader>lq', vim.diagnostic.setloclist, DefaultKeymapOpts('Diagnostics to Loclist'))
 end
 
-function SetupCodeActionKeymaps()
-    Keymap('n', '<leader>la', ':CodeActionMenu<CR>', DefaultKeymapOpts('Code action'))
-end
-
 function SetupTroubleKeymaps()
     Keymap('n', '<leader>llt', '<cmd>Trouble diagnostics toggle<cr>', DefaultKeymapOpts('Diagnostics'))
     Keymap('n', '<leader>llb', '<cmd>Trouble diagnostics toggle filter.buf=0<cr>',
