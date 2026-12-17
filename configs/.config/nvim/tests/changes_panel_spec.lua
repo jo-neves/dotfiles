@@ -91,6 +91,33 @@ describe('changes_panel', function()
         assert.are.equal(0, #diff_windows())
     end)
 
+    it('keeps folders folded when the list refreshes', function()
+        open_panel()
+        press_enter_on('folder')
+        repo.write('clean.txt', 'edited\n')
+        vim.api.nvim_exec_autocmds('TermLeave', {})
+        assert.is_true(vim.wait(3000, function() return line_of('clean.txt') ~= nil end))
+        assert.is_nil(line_of('inner.txt'))
+
+        press_enter_on('folder')
+        assert.is_not_nil(line_of('inner.txt'))
+    end)
+
+    it('keeps the layout when the working file is closed', function()
+        vim.o.columns = 200
+        open_panel()
+        local panel_width = vim.api.nvim_win_get_width(panel_window())
+        press_enter_on('changed.txt')
+        vim.cmd('quit')
+        vim.wait(500, function() return #diff_windows() == 0 end)
+        assert.are.equal(panel_width, vim.api.nvim_win_get_width(panel_window()))
+        assert.are.equal(2, #vim.api.nvim_tabpage_list_wins(0))
+
+        press_enter_on('inner.txt')
+        assert.are.equal(2, #diff_windows())
+        assert.are.equal(panel_width, vim.api.nvim_win_get_width(panel_window()))
+    end)
+
     it('leaves a terminal alone when it is the only other window', function()
         vim.cmd('terminal cat')
         local terminal_win, terminal_buf = vim.api.nvim_get_current_win(), vim.api.nvim_get_current_buf()

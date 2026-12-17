@@ -100,6 +100,20 @@ local function working_buffer(path)
     return buf
 end
 
+--- Tells whether the tab has a window for files besides `win`. Side panels and
+--- terminals don't count.
+---
+---@param win integer
+---@return boolean
+local function has_other_file_window(win)
+    for _, other in ipairs(vim.api.nvim_tabpage_list_wins(vim.api.nvim_win_get_tabpage(win))) do
+        local is_split = vim.api.nvim_win_get_config(other).relative == ''
+        if other ~= win and is_split and vim.bo[vim.api.nvim_win_get_buf(other)].buftype == '' then return true end
+    end
+
+    return false
+end
+
 --- Ends the diff and keeps the working file open. Does nothing without a diff.
 function M.close()
     if not current then return end
@@ -115,12 +129,13 @@ function M.close()
     end
 
     if not vim.api.nvim_win_is_valid(view.left) then return end
-    if #vim.api.nvim_tabpage_list_wins(vim.api.nvim_win_get_tabpage(view.left)) > 1 then
+    if vim.api.nvim_win_is_valid(view.right) or has_other_file_window(view.left) then
         vim.api.nvim_win_close(view.left, true)
         return
     end
 
-    -- Neovim can't close the last window, so empty it instead.
+    -- Emptied rather than closed: panels and terminals would stretch into its
+    -- space, and Neovim can't close the last window.
     vim.api.nvim_win_call(view.left, function() vim.cmd('enew') end)
 end
 

@@ -32,6 +32,18 @@ function M.open_diff(state)
     git_diff.open(node.path, diff_window(state))
 end
 
+--- Keeps folded folders folded: neo-tree expands every folder on each reload.
+---
+---@param state table neo-tree state, still holding the tree from before the reload
+local function keep_folds(state)
+    if not state.tree or not state.default_expanded_nodes then return end
+
+    state.default_expanded_nodes = vim.tbl_filter(function(id)
+        local node = state.tree:get_node(id)
+        return not node or node:is_expanded()
+    end, state.default_expanded_nodes)
+end
+
 --- Reloads the list of changed files.
 function M.refresh()
     local events = require('neo-tree.events')
@@ -57,6 +69,7 @@ function M.setup()
         -- nvim-tree is the file explorer, so it keeps handling folders.
         filesystem = { hijack_netrw_behavior = 'disabled' },
         git_status = {
+            before_render = keep_folds,
             window = {
                 position = 'left',
                 mappings = { ['<cr>'] = M.open_diff },

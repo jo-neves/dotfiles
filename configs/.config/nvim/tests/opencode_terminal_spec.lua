@@ -16,6 +16,15 @@ describe('opencode_terminal', function()
         return vim.fn.filereadable(log) == 1 and vim.fn.readfile(log) or {}
     end
 
+    --- Opens OpenCode and waits until it has drawn its prompt.
+    local function open_and_wait()
+        opencode.toggle()
+        local buf = vim.api.nvim_get_current_buf()
+        assert.is_true(vim.wait(2000, function()
+            return vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == 'prompt'
+        end))
+    end
+
     --- Opens `name`, inside the folder OpenCode starts in, in the first window.
     local function edit(name)
         vim.cmd('wincmd t')
@@ -27,7 +36,13 @@ describe('opencode_terminal', function()
         folder = vim.uv.fs_realpath(vim.fn.tempname():match('(.*)/')) .. '/opencode-' .. vim.uv.hrtime()
         vim.fn.mkdir(folder .. '/bin', 'p')
         -- Stands in for OpenCode: records its arguments and stays open.
-        vim.fn.writefile({ '#!/bin/sh', 'echo "run $*" >> "' .. folder .. '/runs"', 'exec cat' }, folder .. '/bin/opencode')
+        vim.fn.writefile({
+            '#!/bin/sh',
+            'echo "run $*" >> "' .. folder .. '/runs"',
+            'while [ -e "' .. folder .. '/slow" ]; do sleep 0.05; done',
+            'echo prompt',
+            'exec cat',
+        }, folder .. '/bin/opencode')
         vim.uv.fs_chmod(folder .. '/bin/opencode', 493) -- 0755
         vim.env.PATH = folder .. '/bin:' .. original.path
 
@@ -126,7 +141,7 @@ describe('opencode_terminal', function()
     end)
 
     it('adds the current file relative to where OpenCode started', function()
-        opencode.toggle()
+        open_and_wait()
         edit('src/a.lua')
         vim.cmd.cd(original.cwd)
         opencode.add_file()
@@ -135,7 +150,7 @@ describe('opencode_terminal', function()
     end)
 
     it('uses the full path for a file outside that folder', function()
-        opencode.toggle()
+        open_and_wait()
         vim.cmd('wincmd t')
         vim.cmd.edit('/elsewhere/a.lua')
         opencode.add_file()
@@ -143,7 +158,7 @@ describe('opencode_terminal', function()
     end)
 
     it('sends the selected lines', function()
-        opencode.toggle()
+        open_and_wait()
         edit('a.lua')
         vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'one', 'two', 'three' })
         vim.api.nvim_win_set_cursor(0, { 3, 0 })
@@ -160,8 +175,23 @@ describe('opencode_terminal', function()
         assert.are.equal(1, #notices)
     end)
 
-    it('refuses to add a buffer with no file', function()
+    it('asks to retry while OpenCode is still starting', function()
+        vim.fn.writefile({}, folder .. '/slow')
         opencode.toggle()
+        edit('a.lua')
+        opencode.add_file()
+        assert.are.equal(0, #sent)
+        assert.are.equal(1, #notices)
+
+        vim.fn.delete(folder .. '/slow')
+        assert.is_true(vim.wait(2000, function()
+            opencode.add_file()
+            return #sent == 1
+        end))
+    end)
+
+    it('refuses to add a buffer with no file', function()
+        open_and_wait()
         vim.cmd('wincmd t')
         opencode.add_file()
         assert.are.equal(0, #sent)

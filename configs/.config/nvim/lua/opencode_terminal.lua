@@ -150,14 +150,22 @@ local function current_file()
     return vim.fs.relpath(session.dir, path) or path
 end
 
+--- Tells whether OpenCode has drawn anything yet.
+---
+---@return boolean
+local function has_drawn()
+    local lines = vim.api.nvim_buf_get_lines(session.buf, 0, -1, false)
+    return vim.iter(lines):any(function(line) return line:find('%S') ~= nil end)
+end
+
 --- Makes sure OpenCode can take text. Starts it when needed, but then the user
 --- has to retry: text sent before its prompt appears would be lost.
 ---
 ---@return boolean
 local function ready()
-    if session then return true end
+    if session and has_drawn() then return true end
 
-    if start({ 'opencode' }) then
+    if session or start({ 'opencode' }) then
         vim.notify('OpenCode is starting. Try again when its prompt appears.', vim.log.levels.INFO)
     end
 
