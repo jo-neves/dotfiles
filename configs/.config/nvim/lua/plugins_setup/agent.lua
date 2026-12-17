@@ -38,6 +38,23 @@ function AgentSetup()
         },
 
         {
+            -- https://github.com/nvim-neo-tree/neo-tree.nvim
+            -- Only its git view is used: nvim-tree stays the file explorer.
+            'nvim-neo-tree/neo-tree.nvim',
+            branch = 'v3.x',
+            lazy = true,
+            cmd = 'Neotree',
+            dependencies = {
+                'nvim-lua/plenary.nvim',
+                'MunifTanjim/nui.nvim',
+                'nvim-tree/nvim-web-devicons',
+            },
+            config = function()
+                require('changes_panel').setup()
+            end,
+        },
+
+        {
             -- https://github.com/stevearc/conform.nvim
             'stevearc/conform.nvim',
             lazy = true,

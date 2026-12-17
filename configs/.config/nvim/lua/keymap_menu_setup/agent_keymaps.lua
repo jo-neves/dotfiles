@@ -28,6 +28,8 @@ end
 function SetupGlobalVcsKeymaps()
     RegisterWhichKeyGroup('tv', 'VCS / Review')
 
+    Keymap('n', '<leader>tvt', function() require('changes_panel').toggle() end,
+        DefaultKeymapOpts('Toggle changes panel'))
     Keymap('n', '<leader>tvd', '<cmd>DiffviewOpen<CR>', DefaultKeymapOpts('Diff working tree'))
     Keymap('n', '<leader>tvm', '<cmd>DiffviewOpen origin/HEAD...HEAD<CR>', DefaultKeymapOpts('Diff branch vs origin'))
     Keymap('n', '<leader>tvh', '<cmd>DiffviewFileHistory %<CR>', DefaultKeymapOpts('File history'))
