@@ -24,6 +24,7 @@ function SetupGlobalKeymaps()
     SetupGlobalNvimKeymaps();
     SetupGlobalUselessKeymaps();
     SetupGlobalAgentKeymaps();
+    SetupGlobalOpenCodeKeymaps();
     SetupGlobalVcsKeymaps();
     SetupGlobalSessionKeymaps();
 end

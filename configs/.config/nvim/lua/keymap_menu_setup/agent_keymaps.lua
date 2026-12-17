@@ -25,6 +25,21 @@ function SetupGlobalAgentKeymaps()
     })
 end
 
+function SetupGlobalOpenCodeKeymaps()
+    RegisterWhichKeyGroup('to', 'Agent (Open Code)')
+
+    -- Required on use so OpenCode's module only loads when needed.
+    local function run(action)
+        return function() require('opencode_terminal')[action]() end
+    end
+
+    Keymap('n', '<leader>too', run('toggle'), DefaultKeymapOpts('Toggle OpenCode'))
+    Keymap('n', '<leader>tof', run('focus'), DefaultKeymapOpts('Focus OpenCode'))
+    Keymap('n', '<leader>toC', run('continue_last'), DefaultKeymapOpts('Continue last session'))
+    Keymap('n', '<leader>tob', run('add_file'), DefaultKeymapOpts('Add current buffer'))
+    Keymap('v', '<leader>tos', run('send_selection'), DefaultKeymapOpts('Send selection'))
+end
+
 function SetupGlobalVcsKeymaps()
     RegisterWhichKeyGroup('tv', 'VCS / Review')
 
