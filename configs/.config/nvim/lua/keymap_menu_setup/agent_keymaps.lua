@@ -1,15 +1,15 @@
 function SetupGlobalAgentKeymaps()
-    RegisterWhichKeyGroup('ta', 'Agent (Claude Code)')
+    RegisterWhichKeyGroup('tc', 'Agent (Claude Code)')
 
-    Keymap('n', '<leader>tac', '<cmd>ClaudeCode<CR>', DefaultKeymapOpts('Toggle Claude Code'))
-    Keymap('n', '<leader>taf', '<cmd>ClaudeCodeFocus<CR>', DefaultKeymapOpts('Focus Claude Code'))
-    Keymap('n', '<leader>tar', '<cmd>ClaudeCode --resume<CR>', DefaultKeymapOpts('Resume a conversation'))
-    Keymap('n', '<leader>taC', '<cmd>ClaudeCode --continue<CR>', DefaultKeymapOpts('Continue last conversation'))
-    Keymap('n', '<leader>tam', '<cmd>ClaudeCodeSelectModel<CR>', DefaultKeymapOpts('Select model'))
-    Keymap('n', '<leader>tab', '<cmd>ClaudeCodeAdd %<CR>', DefaultKeymapOpts('Add current buffer'))
-    Keymap('v', '<leader>tas', '<cmd>ClaudeCodeSend<CR>', DefaultKeymapOpts('Send selection'))
-    Keymap('n', '<leader>tay', '<cmd>ClaudeCodeDiffAccept<CR>', DefaultKeymapOpts('Accept diff'))
-    Keymap('n', '<leader>tan', '<cmd>ClaudeCodeDiffDeny<CR>', DefaultKeymapOpts('Deny diff'))
+    Keymap('n', '<leader>tcc', '<cmd>ClaudeCode<CR>', DefaultKeymapOpts('Toggle Claude Code'))
+    Keymap('n', '<leader>tcf', '<cmd>ClaudeCodeFocus<CR>', DefaultKeymapOpts('Focus Claude Code'))
+    Keymap('n', '<leader>tcr', '<cmd>ClaudeCode --resume<CR>', DefaultKeymapOpts('Resume a conversation'))
+    Keymap('n', '<leader>tcC', '<cmd>ClaudeCode --continue<CR>', DefaultKeymapOpts('Continue last conversation'))
+    Keymap('n', '<leader>tcm', '<cmd>ClaudeCodeSelectModel<CR>', DefaultKeymapOpts('Select model'))
+    Keymap('n', '<leader>tcb', '<cmd>ClaudeCodeAdd %<CR>', DefaultKeymapOpts('Add current buffer'))
+    Keymap('v', '<leader>tcs', '<cmd>ClaudeCodeSend<CR>', DefaultKeymapOpts('Send selection'))
+    Keymap('n', '<leader>tcy', '<cmd>ClaudeCodeDiffAccept<CR>', DefaultKeymapOpts('Accept diff'))
+    Keymap('n', '<leader>tcn', '<cmd>ClaudeCodeDiffDeny<CR>', DefaultKeymapOpts('Deny diff'))
 
     -- Terminal ergonomics: <C-\><C-n> leaves Terminal-Job mode (Esc is left
     -- alone because Claude Code uses it), Alt+hjkl moves between windows.
