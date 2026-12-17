@@ -61,17 +61,33 @@ local function session_window()
     return win
 end
 
+--- Shares the width between the other windows. Otherwise OpenCode takes it all
+--- from its neighbour, which squeezes one side of a diff.
+local function even_out()
+    vim.cmd('horizontal wincmd =')
+end
+
+--- Lets a window that showed OpenCode be resized like any other again.
+---
+---@param win integer
+local function unpin(win)
+    vim.wo[win][0].winfixwidth = false
+end
+
 --- Moves to the session's window, adding it on the right when hidden.
 local function show()
     local win = session_window()
     if win then
         vim.api.nvim_set_current_win(win)
     else
-        vim.api.nvim_open_win(session.buf, true, {
+        win = vim.api.nvim_open_win(session.buf, true, {
             split = 'right',
             win = -1,
             width = math.floor(vim.o.columns * WIDTH),
         })
+        -- `[0]` keeps this local. Windows opened later would inherit it otherwise.
+        vim.wo[win][0].winfixwidth = true
+        even_out()
     end
     vim.cmd('startinsert')
 end
@@ -82,10 +98,12 @@ end
 local function hide(win)
     if #vim.api.nvim_tabpage_list_wins(0) > 1 then
         vim.api.nvim_win_hide(win)
+        even_out()
         return
     end
 
     -- Neovim can't hide the last window, so show an empty buffer instead.
+    unpin(win)
     vim.api.nvim_win_call(win, function() vim.cmd('enew') end)
 end
 
@@ -108,7 +126,10 @@ local function start(command)
         cwd = started.dir,
         on_exit = function()
             if session == started then session = nil end
-            if vim.api.nvim_buf_is_valid(buf) then vim.api.nvim_buf_delete(buf, { force = true }) end
+            if not vim.api.nvim_buf_is_valid(buf) then return end
+
+            vim.tbl_map(unpin, vim.fn.win_findbuf(buf))
+            vim.api.nvim_buf_delete(buf, { force = true })
         end,
     })
 

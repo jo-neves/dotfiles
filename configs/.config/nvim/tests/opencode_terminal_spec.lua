@@ -31,7 +31,7 @@ describe('opencode_terminal', function()
         vim.uv.fs_chmod(folder .. '/bin/opencode', 493) -- 0755
         vim.env.PATH = folder .. '/bin:' .. original.path
 
-        vim.cmd('silent! only | enew!')
+        vim.cmd('tabnew | tabonly')
         vim.cmd.cd(folder)
         package.loaded.opencode_terminal = nil
         opencode = require('opencode_terminal')
@@ -73,6 +73,21 @@ describe('opencode_terminal', function()
         assert.are.equal(windows[2], vim.api.nvim_get_current_win())
     end)
 
+    it('shares the remaining width evenly between the other windows', function()
+        vim.o.columns = 160
+        vim.cmd('vsplit')
+        local left, right = unpack(vim.api.nvim_tabpage_list_wins(0))
+        local function difference()
+            return math.abs(vim.api.nvim_win_get_width(left) - vim.api.nvim_win_get_width(right))
+        end
+
+        opencode.toggle()
+        assert.is_true(difference() <= 1)
+        assert.are.equal(64, vim.api.nvim_win_get_width(0))
+        opencode.toggle()
+        assert.is_true(difference() <= 1)
+    end)
+
     it('keeps the session when hidden and shown again', function()
         opencode.toggle()
         opencode.toggle()
@@ -87,6 +102,7 @@ describe('opencode_terminal', function()
         vim.cmd('only')
         opencode.toggle()
         assert.are.equal(0, #terminal_windows())
+        assert.is_false(vim.wo.winfixwidth)
     end)
 
     it('focuses a hidden session by showing it', function()
@@ -168,6 +184,15 @@ describe('opencode_terminal', function()
         opencode.toggle()
         assert.are.equal(1, #terminal_windows())
         assert.are.equal(2, #runs(2))
+    end)
+
+    it('leaves a normal window behind when it exits as the only one', function()
+        opencode.toggle()
+        vim.cmd('only')
+        runs(1)
+        vim.fn.jobstop(vim.bo.channel)
+        assert.is_true(vim.wait(2000, function() return #terminal_windows() == 0 end))
+        assert.is_false(vim.wo.winfixwidth)
     end)
 
     it('leaves the regular terminal keys alone', function()
