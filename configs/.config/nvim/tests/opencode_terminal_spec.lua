@@ -234,6 +234,63 @@ describe('opencode_terminal', function()
         assert.are_not.equal(opencode_buf, vim.api.nvim_get_current_buf())
     end)
 
+    it('hides next to a floating window when it is the only normal one', function()
+        opencode.toggle()
+        vim.cmd('only')
+        vim.api.nvim_open_win(vim.api.nvim_create_buf(false, true), false,
+            { relative = 'editor', row = 0, col = 0, width = 5, height = 1 })
+        local ok, err = pcall(opencode.toggle)
+        assert.is_true(ok, err)
+        assert.are.equal(0, #terminal_windows())
+    end)
+
+    it('leaves the width of other terminals alone', function()
+        vim.o.columns = 200
+        vim.cmd('vsplit')
+        vim.cmd('wincmd l')
+        vim.cmd('terminal cat')
+        local other = vim.api.nvim_get_current_win()
+        vim.api.nvim_win_set_width(other, 80)
+        vim.cmd('wincmd h')
+
+        opencode.toggle()
+        assert.are.equal(80, vim.api.nvim_win_get_width(other))
+        opencode.toggle()
+        assert.are.equal(80, vim.api.nvim_win_get_width(other))
+    end)
+
+    it('keeps a side panel from taking over when it is the only window beside', function()
+        vim.o.columns = 200
+        vim.cmd('topleft vnew')
+        local panel = vim.api.nvim_get_current_win()
+        vim.api.nvim_win_set_width(panel, 40)
+        vim.wo[panel].winfixwidth = true
+        vim.cmd('wincmd l')
+        local file = vim.api.nvim_get_current_win()
+
+        opencode.toggle()
+        vim.api.nvim_win_close(file, true)
+        opencode.toggle()
+        assert.are.equal(0, #terminal_windows())
+        assert.are.equal(2, #vim.api.nvim_tabpage_list_wins(0))
+        assert.are.equal(40, vim.api.nvim_win_get_width(panel))
+    end)
+
+    it('shows what OpenCode printed when it fails to start', function()
+        vim.fn.writefile({ '#!/bin/sh', 'echo boom', 'exit 1' }, folder .. '/bin/opencode')
+        opencode.toggle()
+        assert.is_true(vim.wait(3000, function() return #notices > 0 end))
+        assert.are.equal(vim.log.levels.ERROR, notices[1].level)
+        assert.is_truthy(notices[1].message:find('boom', 1, true))
+        assert.are.equal(0, #terminal_windows())
+    end)
+
+    it('hides before a session is saved', function()
+        open_and_wait()
+        vim.api.nvim_exec_autocmds('User', { pattern = 'PersistenceSavePre' })
+        assert.are.equal(0, #terminal_windows())
+    end)
+
     it('maps the <leader>to menu', function()
         require('keymap_menu_setup.agent_keymaps')
         SetupGlobalOpenCodeKeymaps()

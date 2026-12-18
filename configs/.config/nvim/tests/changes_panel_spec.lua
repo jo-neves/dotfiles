@@ -134,6 +134,64 @@ describe('changes_panel', function()
         assert.is_true(vim.wait(3000, function() return line_of('clean.txt') ~= nil end))
     end)
 
+    it('does not replace the file explorer with a diff', function()
+        vim.cmd('vsplit')
+        local explorer_buf = vim.api.nvim_create_buf(false, true)
+        vim.bo[explorer_buf].filetype = 'NvimTree'
+        vim.api.nvim_win_set_buf(0, explorer_buf)
+        local explorer_win = vim.api.nvim_get_current_win()
+        open_panel()
+        press_enter_on('changed.txt')
+        assert.are.equal(2, #diff_windows())
+        assert.are.equal(explorer_buf, vim.api.nvim_win_get_buf(explorer_win))
+    end)
+
+    it('follows the working directory to another repository', function()
+        local other = git_repo.create({ ['other.txt'] = 'o\n' })
+        other.write('other.txt', 'changed\n')
+        open_panel()
+        vim.cmd.cd(other.path(''))
+        local followed = vim.wait(3000, function() return line_of('other.txt') ~= nil end)
+        local still_old = line_of('changed.txt') ~= nil
+        vim.cmd.cd(repo.path(''))
+        other.destroy()
+        assert.is_true(followed)
+        assert.is_false(still_old)
+    end)
+
+    it('says so when the folder is not in a repository', function()
+        local notices, original = {}, vim.notify
+        vim.notify = function(message, level) table.insert(notices, { message = message, level = level }) end
+        local outside = vim.fn.tempname()
+        vim.fn.mkdir(outside, 'p')
+        vim.cmd.cd(outside)
+        panel.toggle()
+        vim.notify = original
+        vim.cmd.cd(repo.path(''))
+        vim.fn.delete(outside, 'rf')
+        assert.is_nil(panel_window())
+        assert.are.equal(1, #notices)
+    end)
+
+    it('explains a folder that is its own repository', function()
+        local nested = repo.path('nested')
+        vim.fn.mkdir(nested, 'p')
+        local function git(...) vim.system({ 'git', '-C', nested, ... }):wait() end
+        git('init', '-q')
+        vim.fn.writefile({ 'x' }, nested .. '/n.txt')
+        git('add', '.')
+        git('-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-qm', 'n')
+        open_panel()
+        assert.is_true(vim.wait(3000, function() return line_of('nested') ~= nil end))
+
+        local notices, original = {}, vim.notify
+        vim.notify = function(message) table.insert(notices, message) end
+        press_enter_on('nested')
+        vim.notify = original
+        assert.are.equal(1, #notices)
+        assert.are.equal(0, #diff_windows())
+    end)
+
     it('maps <leader>tvt to the panel', function()
         require('keymap_menu_setup.agent_keymaps')
         SetupGlobalVcsKeymaps()
